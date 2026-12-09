@@ -12,6 +12,7 @@ const resumeProjects = [
     points: [
       "Proxy between any WebSocket client and server that records every frame and streams it to a live dashboard, with no code changes.",
       "Masks sensitive fields before storage; published on npm as wslog-proxy and as a Docker image.",
+      "v0.2 adds frame injection, chaos mode (delay, drop, hold) and connection cutting for testing reconnect logic.",
     ],
   },
   {

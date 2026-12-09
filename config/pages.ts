@@ -23,16 +23,6 @@ export const pagesConfig: PagesConfig = {
         "Houy Sengleang's portfolio: Laravel and NestJS business systems, self-hosted visual search, document Q&A with citations, and API security tooling.",
     },
   },
-  skills: {
-    title: "Skills",
-    description:
-      "What I use every week, what I have shipped with, and what I am still getting better at.",
-    metadata: {
-      title: "Backend & Full-Stack Skills",
-      description:
-        "Laravel, NestJS, Python, FastAPI, PostgreSQL, vector search, LLMs, Rust, and the tools Houy Sengleang uses to ship reliable software.",
-    },
-  },
   experience: {
     title: "Projects",
     description:
@@ -59,7 +49,7 @@ export const pagesConfig: PagesConfig = {
     metadata: {
       title: "Open Source",
       description:
-        "Houy Sengleang's open-source projects: visual search, document Q&A, API security scanning, a Rust remote desktop, and developer CLIs.",
+        "Houy Sengleang's open-source work: fixes merged into Supabase Storage, plus projects in visual search, document Q&A, API security scanning, a Rust remote desktop, and developer CLIs.",
     },
   },
   resume: {

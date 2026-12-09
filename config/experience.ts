@@ -66,13 +66,18 @@ export const Experiences: ExperienceInterface[] = [
         "wslog sits between a client and a WebSocket server. You paste the ws:// or wss:// URL your app connects to, get a proxy URL back, and use that in your app instead. Every frame is forwarded both ways and recorded.",
         "Because it is a proxy rather than a browser tool, it works for any client: Node services, mobile apps and IoT devices, not just pages open in DevTools.",
         "Paths, query strings, handshake headers and the negotiated subprotocol are passed through, and close codes and handshake rejections are mirrored, so the app behaves the same as it does without wslog.",
+        "Version 0.2 made it a testing tool as well as a viewer. You can send a frame into a live connection in either direction, add delay, drop frames or hold them with chaos mode, and cut a connection without a close frame to see how your app reconnects.",
         "It is published on npm as wslog-proxy and as a Docker image, with CI, unit tests and Playwright end-to-end tests against a real running instance.",
       ],
       bullets: [
         "Live traffic table that stays fast with tens of thousands of rows",
         "JSON tree, raw, hex and base64 views for each message",
         "Several targets at once, each with its own stable proxy URL",
+        "Send or resend a frame to the server or to your app from the dashboard",
+        "Chaos mode: delay, drop or hold frames per target, in one or both directions",
+        "Cut a connection abruptly (1006) to test reconnect logic",
         "Pause, search, filter by direction or connection, export JSON",
+        "Open an exported capture later or on another machine",
         "Read-only share link protected by a token",
         "Storage in memory, a JSONL file, or SQLite, with a size limit",
         "Binds to localhost by default; masked fields never reach storage",
@@ -86,6 +91,8 @@ export const Experiences: ExperienceInterface[] = [
         "Made the proxy URL derived from the target URL and remembered across restarts, so the URL in your app keeps working.",
         "Masked configured fields at any depth, including JSON inside strings and query parameters, before storage rather than at display time.",
         "Defaulted to localhost only, rejected cross-origin and DNS-rebinding requests, and required a token for any remote access.",
+        "Made chaos hold stop reading from the held side, so pings wait in the network too and heartbeat timeouts happen the way they would on a bad connection.",
+        "Profiled masking under load: about 30% faster for typical traffic in 0.2, and the dashboard stays at 60 fps at 8,000 messages per second with a search active.",
       ],
       outcome:
         "One command, no certificates and no code changes, and you can watch every message your app sends and receives.",
@@ -153,7 +160,6 @@ export const Experiences: ExperienceInterface[] = [
     startDate: new Date("2026-07-01"),
     endDate: new Date("2026-07-31"),
     companyLogoImg: "/experience/covers/knowledge-assistant.svg",
-    featured: true,
     highlight:
       "Runs fully offline with Ollama: no API key, and no document ever leaves your server.",
     pagesInfoArr: [],
@@ -507,9 +513,8 @@ export const Experiences: ExperienceInterface[] = [
       "System Optimization",
     ],
     startDate: new Date("2023-01-01"),
-    endDate: new Date(), // Present
+    endDate: new Date("2025-12-31"),
     companyLogoImg: "/experience/covers/pawn-system.svg",
-    featured: true,
     highlight:
       "Serves 5+ branches and 10,000+ daily transactions; cut response time by 60% in the slowest workflows.",
     pagesInfoArr: [],

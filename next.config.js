@@ -15,21 +15,6 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/api/sb-contact",
-        headers: [
-          { key: "Access-Control-Allow-Credentials", value: "true" },
-          {
-            key: "Access-Control-Allow-Methods",
-            value: "GET,DELETE,PATCH,POST,PUT",
-          },
-          {
-            key: "Access-Control-Allow-Headers",
-            value:
-              "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version",
-          },
-        ],
-      },
-      {
         source: "/:path*.pdf",
         headers: [
           {
@@ -90,8 +75,23 @@ const nextConfig = {
     ];
   },
 
+  // Pages and posts that were removed, so old links don't 404.
   async redirects() {
-    return [];
+    const removedPosts = [
+      "building-reliable-backend-services-laravel-nestjs",
+      "end-to-end-api-contracts-laravel-nestjs-teams",
+      "optimizing-database-queries-laravel",
+      "building-scalable-restful-apis-laravel",
+      "getting-started-ai-ml-python",
+    ];
+    return [
+      { source: "/skills", destination: "/experience", permanent: true },
+      ...removedPosts.map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: "/blog",
+        permanent: true,
+      })),
+    ];
   },
 
   async rewrites() {

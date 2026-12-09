@@ -69,6 +69,12 @@
     @apply border-border;
   }
 
+  /* Avoid a lone word on the last line of a paragraph. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings:

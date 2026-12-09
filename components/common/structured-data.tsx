@@ -124,18 +124,12 @@ export function StructuredData({ type = "person" }: StructuredDataProps) {
         {
           "@type": "ListItem",
           position: 3,
-          name: "Skills",
-          item: `${siteConfig.url}/skills`,
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
           name: "Career",
           item: `${siteConfig.url}/career`,
         },
         {
           "@type": "ListItem",
-          position: 5,
+          position: 4,
           name: "Contact",
           item: `${siteConfig.url}/contact`,
         },
