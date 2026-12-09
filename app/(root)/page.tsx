@@ -58,16 +58,16 @@ export default function IndexPage() {
           </p>
           <p>
             I&apos;ve started learning AI safety research, with the goal of
-            helping make AI safer. I keep{" "}
+            helping make AI safer. My{" "}
             <a
               href="https://github.com/hoysengleang/ai-safety-journey"
               target="_blank"
               rel="noreferrer"
               className="ink-link"
             >
-              my notes in public
-            </a>
-            .
+              plan and progress
+            </a>{" "}
+            are public.
           </p>
           <p>
             On the side I write open-source tools. A few of them are below.

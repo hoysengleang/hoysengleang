@@ -198,6 +198,40 @@
   }
 }
 
+/* Résumé: one A4 sheet. It lives here because <style jsx global> is not
+   rendered by the App Router, so the rules never reached the page. */
+@page resume {
+  size: A4 portrait;
+  /* The sheet carries its own padding, so the result is the same
+     whatever "Margins" is set to in the print dialog. */
+  margin: 0;
+}
+
+@media print {
+  body:has(.resume-sheet) {
+    page: resume;
+  }
+
+  body:has(.resume-sheet),
+  body:has(.resume-sheet) main,
+  .resume-sheet {
+    background: white !important;
+  }
+
+  body:has(.resume-sheet) * {
+    color: black !important;
+  }
+
+  .resume-sheet .text-muted-foreground,
+  .resume-sheet .text-muted-foreground * {
+    color: #444 !important;
+  }
+
+  .resume-sheet h2 {
+    border-color: #999 !important;
+  }
+}
+
 @supports (animation: grow 0.5s cubic-bezier(0.25, 0.25, 0.25, 1) forwards) {
   .tick {
     stroke-opacity: 0;

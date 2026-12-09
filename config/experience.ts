@@ -108,7 +108,7 @@ export const Experiences: ExperienceInterface[] = [
     githubLink: "https://github.com/hoysengleang/images-analystic-search",
     techStack: ["Python", "FastAPI", "OpenCLIP", "Qdrant", "SQLite", "Docker", "GitHub Actions"],
     startDate: new Date("2026-05-01"),
-    endDate: new Date(),
+    endDate: new Date("2026-09-05"),
     companyLogoImg: "/experience/covers/openvisionsearch.svg",
     featured: true,
     highlight:
@@ -252,7 +252,7 @@ export const Experiences: ExperienceInterface[] = [
     githubLink: "https://github.com/hoysengleang/free-remoter",
     techStack: ["Rust", "Noise Protocol", "Linux"],
     startDate: new Date("2026-09-01"),
-    endDate: new Date(),
+    endDate: new Date("2026-09-26"),
     companyLogoImg: "/experience/covers/free-remote.svg",
     featured: true,
     highlight:
@@ -362,7 +362,7 @@ export const Experiences: ExperienceInterface[] = [
     githubLink: "https://github.com/hoysengleang/Mimic-Mock-Api-Best",
     techStack: ["Python", "FastAPI", "Vue.js", "Typescript", "Docker"],
     startDate: new Date("2024-10-01"),
-    endDate: new Date(), // Present / Active Development
+    endDate: new Date("2026-09-22"),
     companyLogoImg: "/experience/covers/mimic.svg",
     install: "docker compose up",
     pagesInfoArr: [
@@ -432,7 +432,7 @@ export const Experiences: ExperienceInterface[] = [
     githubLink: "https://github.com/hoysengleang/localnet",
     techStack: ["Python", "Linux", "Docker", "CI/CD", "Git"],
     startDate: new Date("2026-02-01"),
-    endDate: new Date(),
+    endDate: new Date("2026-03-23"),
     companyLogoImg: "/experience/covers/localnet.svg",
     highlight: "Published on PyPI as localnet-control.",
     install: "pip install localnet-control",
