@@ -39,7 +39,7 @@ export default function IndexPage() {
   return (
     <div className="page-shell">
       {/* Intro */}
-      <section className="max-w-[60ch] py-14 sm:py-20">
+      <section className="max-w-[68ch] py-14 sm:py-20">
         <h1 className="text-2xl font-semibold tracking-tight">
           Houy Sengleang
         </h1>
@@ -50,10 +50,34 @@ export default function IndexPage() {
         <div className="mt-6 space-y-4 leading-7 text-foreground/90">
           <p>
             I build admin systems and APIs for a local business group. Before
-            that I spent three years at a software company, working on a loan
-            and pawn system used across 5+ branches.
+            that I spent three years at a software company, working on a{" "}
+            <Link href="/experience/pawn-system" className="ink-link">
+              loan and pawn system
+            </Link>{" "}
+            used across 5+ branches.
           </p>
-          <p>On the side I write open-source tools. A few of them are below.</p>
+          <p>
+            I&apos;ve started learning AI safety research, with the goal of
+            helping make AI safer. My{" "}
+            <a
+              href="https://github.com/hoysengleang/ai-safety-journey"
+              target="_blank"
+              rel="noreferrer"
+              className="ink-link"
+            >
+              plan and progress
+            </a>{" "}
+            are public.
+          </p>
+          <p>
+            On the side I write open-source tools. A few of them are below.
+            I&apos;ve also had two bug fixes{" "}
+            <Link href="/blog/supabase-storage-error-fixes" className="ink-link">
+              merged into Supabase Storage
+            </Link>
+            .
+          </p>
+          <p>I&apos;m open to remote work.</p>
         </div>
 
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">

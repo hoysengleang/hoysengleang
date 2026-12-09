@@ -5,9 +5,9 @@ import PageContainer from "@/components/common/page-container";
 import { blogPosts } from "@/config/blog";
 
 export const metadata: Metadata = {
-  title: "Writing | Articles & Tutorials",
+  title: "Writing",
   description:
-    "Notes and tutorials on backend engineering, databases, APIs and the tools I build.",
+    "Write-ups of the open-source tools Houy Sengleang builds: search, document Q&A, API security, WebSocket debugging and Rust.",
 };
 
 export default function BlogPage() {
@@ -18,7 +18,7 @@ export default function BlogPage() {
   return (
     <PageContainer
       title="Writing"
-      description="Notes on backend engineering, databases and APIs, plus write-ups of the tools I build."
+      description="Write-ups of the tools I build: what the problem was, what I measured, and what I changed."
     >
       {posts.length === 0 ? (
         <p className="text-muted-foreground">Nothing here yet.</p>

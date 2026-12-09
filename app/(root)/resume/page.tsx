@@ -10,8 +10,8 @@ const resumeProjects = [
     summary: "WebSocket debugging proxy",
     stack: "TypeScript · Node.js · React · SQLite · Docker",
     points: [
-      "Proxy between any WebSocket client and server that records every frame and streams it to a live dashboard, with no code changes.",
-      "Masks sensitive fields before storage; published on npm as wslog-proxy and as a Docker image.",
+      "Proxy that records every WebSocket frame and streams it to a live dashboard, with no code changes.",
+      "Masks secrets before storage; chaos mode for testing reconnects. On npm as wslog-proxy and Docker.",
     ],
   },
   {
@@ -96,7 +96,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-6 print:mt-3.5">
+    <section className="mt-6 print:mt-3">
       <h2 className="mb-3 border-b border-border pb-1 text-[13px] font-semibold print:mb-1.5">
         {title}
       </h2>
@@ -165,7 +165,7 @@ export default function ResumePage() {
         </button>
       </div>
 
-      <div className="resume-sheet paper max-w-[760px] rounded-md border border-border bg-card p-6 text-[13px] leading-relaxed text-foreground/90 shadow-sm sm:p-10 print:!max-w-none print:!rounded-none print:!border-0 print:!px-[1.3cm] print:!py-[1cm] print:!text-[12px] print:!leading-[1.35] print:!shadow-none">
+      <div className="resume-sheet paper max-w-[760px] rounded-md border border-border bg-card p-6 text-[13px] leading-relaxed text-foreground/90 shadow-sm sm:p-10 print:!max-w-none print:!rounded-none print:!border-0 print:!px-[1.3cm] print:!py-[0.7cm] print:!text-[12px] print:!leading-[1.35] print:!shadow-none">
         {/* Header */}
         <header>
           <h1 className="text-xl font-semibold tracking-tight text-foreground">
@@ -212,6 +212,14 @@ export default function ResumePage() {
           </div>
         </Section>
 
+        <Section title="Open source">
+          <Row
+            title="Supabase Storage"
+            subtitle="2 merged bug fixes: upload error handling and S3 error codes"
+            date="Dec 2026"
+          />
+        </Section>
+
         <Section title="Education">
           {education.map((edu) => (
             <Row
@@ -241,36 +249,6 @@ export default function ResumePage() {
         </Section>
       </div>
 
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4 portrait;
-            /* The sheet carries its own padding, so the result is the same
-               whatever "Margins" is set to in the print dialog. */
-            margin: 0;
-          }
-
-          html,
-          body,
-          main,
-          .resume-sheet {
-            background: white !important;
-          }
-
-          body * {
-            color: black !important;
-          }
-
-          .resume-sheet .text-muted-foreground,
-          .resume-sheet .text-muted-foreground * {
-            color: #444 !important;
-          }
-
-          .resume-sheet h2 {
-            border-color: #999 !important;
-          }
-        }
-      `}</style>
     </PageContainer>
   );
 }

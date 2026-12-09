@@ -69,6 +69,12 @@
     @apply border-border;
   }
 
+  /* Avoid a lone word on the last line of a paragraph. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings:
@@ -189,6 +195,40 @@
     max-width: none;
     padding-left: 0;
     padding-right: 0;
+  }
+}
+
+/* Résumé: one A4 sheet. It lives here because <style jsx global> is not
+   rendered by the App Router, so the rules never reached the page. */
+@page resume {
+  size: A4 portrait;
+  /* The sheet carries its own padding, so the result is the same
+     whatever "Margins" is set to in the print dialog. */
+  margin: 0;
+}
+
+@media print {
+  body:has(.resume-sheet) {
+    page: resume;
+  }
+
+  body:has(.resume-sheet),
+  body:has(.resume-sheet) main,
+  .resume-sheet {
+    background: white !important;
+  }
+
+  body:has(.resume-sheet) * {
+    color: black !important;
+  }
+
+  .resume-sheet .text-muted-foreground,
+  .resume-sheet .text-muted-foreground * {
+    color: #444 !important;
+  }
+
+  .resume-sheet h2 {
+    border-color: #999 !important;
   }
 }
 

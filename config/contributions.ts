@@ -8,6 +8,14 @@ export interface contributionsInterface {
 
 export const contributionsUnsorted: contributionsInterface[] = [
   {
+    repo: "storage",
+    contibutionDescription:
+      "Two merged bug fixes in Supabase Storage: failed uploads return their real error instead of a cleanup 500, and S3 clients get the backend's own error code.",
+    repoOwner: "supabase",
+    link: "https://github.com/supabase/storage/pulls?q=is%3Apr+author%3Ahoysengleang+is%3Amerged",
+    language: "TypeScript",
+  },
+  {
     repo: "images-analystic-search",
     contibutionDescription:
       "OpenVisionSearch: self-hosted visual product search with OpenCLIP and Qdrant. Search by image, by text, or both.",
