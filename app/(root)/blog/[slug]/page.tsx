@@ -1,6 +1,7 @@
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
 import { DocHeader } from "@/components/common/doc-header";
 import { blogPosts } from "@/config/blog";
+import { siteConfig } from "@/config/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,9 +30,37 @@ export async function generateMetadata({
     };
   }
 
+  const pageUrl = `${siteConfig.url}/blog/${post.slug}`;
+  const imageUrl = `${siteConfig.url}/og-image?${new URLSearchParams({
+    title: post.title,
+    subtitle: post.tags.slice(0, 3).join(" · "),
+  }).toString()}`;
+
   return {
     title: `${post.title} | Blog`,
     description: post.excerpt,
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      url: pageUrl,
+      title: post.title,
+      description: post.excerpt,
+      siteName: siteConfig.name,
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
+      publishedTime: post.publishedAt.toISOString(),
+      modifiedTime: (post.updatedAt ?? post.publishedAt).toISOString(),
+      authors: [post.author],
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [imageUrl],
+    },
+    alternates: {
+      canonical: pageUrl,
+    },
   };
 }
 
