@@ -2,11 +2,11 @@
 
 Software engineer in Phnom Penh.
 
-I build admin systems and APIs for a local business group. Before that I spent three years at a software company, working on a loan and pawn system used across 5+ branches.
+I build admin systems and APIs, mostly in Laravel/PHP, for a local business group. Before that I spent three years at a software company, working on the backend of a loan and pawn system used across 5+ branches with 10,000+ transactions a day. That code is private.
 
 I'm also doing research on AI. My goal is to help make it safer and better.
 
-On the side I write open-source tools. A few of them:
+On the side I write open-source tools, mostly in TypeScript and Python. I've also had two bug fixes merged into [Supabase Storage](https://github.com/supabase/storage/pulls?q=is%3Apr+author%3Ahoysengleang+is%3Amerged). A few of my tools:
 
 - [wslog](https://github.com/hoysengleang/wslog), a WebSocket proxy that shows every message in your browser
 - [OpenVisionSearch](https://github.com/hoysengleang/images-analystic-search), self-hosted image search
