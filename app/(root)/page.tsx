@@ -49,8 +49,9 @@ export default function IndexPage() {
 
         <div className="mt-6 space-y-4 leading-7 text-foreground/90">
           <p>
-            I build admin systems and APIs for a local business group. Before
-            that I spent three years at a software company, working on a{" "}
+            I build admin systems and APIs, mostly in Laravel/PHP, for a local
+            business group. Before that I spent three years at a software
+            company, working on the backend of a{" "}
             <Link href="/experience/pawn-system" className="ink-link">
               loan and pawn system
             </Link>{" "}
@@ -70,7 +71,8 @@ export default function IndexPage() {
             are public.
           </p>
           <p>
-            On the side I write open-source tools. A few of them are below.
+            On the side I write open-source tools, mostly in TypeScript and
+            Python. A few of them are below.
             I&apos;ve also had two bug fixes{" "}
             <Link href="/blog/supabase-storage-error-fixes" className="ink-link">
               merged into Supabase Storage

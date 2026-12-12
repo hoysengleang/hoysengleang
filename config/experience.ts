@@ -502,7 +502,7 @@ export const Experiences: ExperienceInterface[] = [
     type: "Professional",
     category: ["Business Systems", "Backend", "Full Stack"],
     shortDescription:
-      "A robust system for managing loans, pawns, and financial transactions, built with Laravel and RESTful APIs.",
+      "The backend of a loan and pawn system used across 5+ branches, with 10,000+ transactions a day. Company work; the code is private.",
     websiteLink: "",
     githubLink: "",
     techStack: [
@@ -515,6 +515,7 @@ export const Experiences: ExperienceInterface[] = [
     startDate: new Date("2023-01-01"),
     endDate: new Date("2025-12-31"),
     companyLogoImg: "/experience/covers/pawn-system.svg",
+    featured: true,
     highlight:
       "Serves 5+ branches and 10,000+ daily transactions; cut response time by 60% in the slowest workflows.",
     pagesInfoArr: [],
@@ -635,4 +636,7 @@ export const Experiences: ExperienceInterface[] = [
   },
 ];
 
-export const featuredExperiences = Experiences.filter((exp) => exp.featured);
+// Company work first, then open source. sort() is stable, so each group keeps its order.
+export const featuredExperiences = Experiences.filter((exp) => exp.featured).sort(
+  (a, b) => Number(a.type !== "Professional") - Number(b.type !== "Professional")
+);

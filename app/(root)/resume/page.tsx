@@ -56,7 +56,7 @@ const skills = [
   {
     label: "Languages",
     value:
-      "PHP (Laravel), TypeScript (NestJS), Python (FastAPI), JavaScript; also React, Vue, Rust",
+      "PHP (Laravel), TypeScript (NestJS), Java (Spring Boot), Python (FastAPI); also React, Vue, Rust",
   },
   {
     label: "Databases",
