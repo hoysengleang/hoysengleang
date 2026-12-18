@@ -6,6 +6,7 @@ import { Analytics } from "@/components/common/analytics";
 import { StructuredData } from "@/components/common/structured-data";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
+import { seasonScript } from "@/config/season";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
         />
         <StructuredData type="person" />
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
       </head>
       <body
         className={cn(
