@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 
+import { ChristmasTreeButton } from "@/components/common/christmas-tree-button";
 import { ProjectSketch } from "@/components/home/project-sketch";
 import { blogPosts } from "@/config/blog";
 import { careerExperiences, education } from "@/config/career";
@@ -39,63 +40,88 @@ export default function IndexPage() {
   return (
     <div className="page-shell">
       {/* Intro */}
-      <section className="max-w-[68ch] py-14 sm:py-20">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Houy Sengleang
-        </h1>
-        <p className="mt-1 text-muted-foreground">
-          Software engineer in Phnom Penh
-        </p>
+      <section className="relative flex items-start justify-between gap-10 py-14 sm:py-20">
+        <div className="max-w-[68ch]">
+          <div className="xmas-intro-head">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Houy Sengleang
+            </h1>
+            <p className="mt-1 text-muted-foreground">
+              Software engineer in Phnom Penh
+            </p>
+            <p className="xmas-only xmas-greeting mt-3 text-sm font-medium">
+              merry christmas & happy new year ✨
+            </p>
+          </div>
 
-        <div className="mt-6 space-y-4 leading-7 text-foreground/90">
-          <p>
-            I build admin systems and APIs, mostly in Laravel/PHP, for a local
-            business group. Before that I spent three years at a software
-            company, working on the backend of a{" "}
-            <Link href="/experience/pawn-system" className="ink-link">
-              loan and pawn system
-            </Link>{" "}
-            used across 5+ branches.
-          </p>
-          <p>
-            I&apos;ve started learning AI safety research, with the goal of
-            helping make AI safer. My{" "}
-            <a
-              href="https://github.com/hoysengleang/ai-safety-journey"
-              target="_blank"
-              rel="noreferrer"
-              className="ink-link"
-            >
-              plan and progress
-            </a>{" "}
-            are public.
-          </p>
-          <p>
-            On the side I write open-source tools, mostly in TypeScript and
-            Python. A few of them are below.
-            I&apos;ve also had two bug fixes{" "}
-            <Link href="/blog/supabase-storage-error-fixes" className="ink-link">
-              merged into Supabase Storage
-            </Link>
-            .
-          </p>
-          <p>I&apos;m open to remote work.</p>
-        </div>
-
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {contactLinks.map((link) => (
-            <li key={link.label}>
+          <div className="mt-6 space-y-4 leading-7 text-foreground/90">
+            <p>
+              I build admin systems and APIs, mostly in Laravel/PHP, for a local
+              business group. Before that I spent three years at a software
+              company, working on the backend of a{" "}
+              <Link href="/experience/pawn-system" className="ink-link">
+                loan and pawn system
+              </Link>{" "}
+              used across 5+ branches.
+            </p>
+            <p>
+              I&apos;ve started learning AI safety research, with the goal of
+              helping make AI safer. My{" "}
               <a
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
+                href="https://github.com/hoysengleang/ai-safety-journey"
+                target="_blank"
                 rel="noreferrer"
                 className="ink-link"
               >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+                plan and progress
+              </a>{" "}
+              are public.
+            </p>
+            <p>
+              On the side I write open-source tools, mostly in TypeScript and
+              Python. A few of them are below.
+              I&apos;ve also had two bug fixes{" "}
+              <Link href="/blog/supabase-storage-error-fixes" className="ink-link">
+                merged into Supabase Storage
+              </Link>
+              .
+            </p>
+            <p>I&apos;m open to remote work.</p>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {contactLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="ink-link"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Phones get a smaller tree beside the name. */}
+        <div className="xmas-only absolute right-0 top-12 sm:top-16">
+          <div className="h-24 w-16 text-muted-foreground md:hidden">
+            <ChristmasTreeButton />
+          </div>
+        </div>
+
+        <figure className="xmas-only shrink-0">
+          <div className="hidden md:block">
+            <div className="crop-marks h-48 w-40 p-4 text-muted-foreground">
+              <ChristmasTreeButton />
+            </div>
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+              Fig. 0 · tap me
+            </figcaption>
+          </div>
+        </figure>
       </section>
 
       {/* Projects as numbered figures */}
