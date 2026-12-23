@@ -2,10 +2,11 @@
 
 import * as React from "react";
 
-import { GIFTS, GIFTS_CHANGED, caughtSoFar } from "@/lib/christmas-gifts";
+import { GiftBox } from "@/components/common/christmas";
 import { SUMMON_SANTA } from "@/lib/christmas-fx";
+import { GIFTS, GIFTS_CHANGED, caughtSoFar } from "@/lib/christmas-gifts";
 
-// "🎁 3/7" pill in the corner once the first present is caught.
+// "3/7" pill in the corner once the first present is caught.
 // Clicking it calls Santa back for the next one.
 export function GiftCounter() {
   const [caught, setCaught] = React.useState(0);
@@ -25,13 +26,14 @@ export function GiftCounter() {
     <button
       key={caught}
       type="button"
-      className="xmas-counter"
+      className="xmas-counter print:hidden"
       aria-label={`${caught} of ${GIFTS.length} gifts caught. Summon Santa.`}
       onClick={() => window.dispatchEvent(new Event(SUMMON_SANTA))}
     >
-      🎁 {caught}/{GIFTS.length}
+      <GiftBox />
+      {caught}/{GIFTS.length}
       <span className="xmas-counter-note">
-        {done ? "all caught 🏆" : "catch santa"}
+        {done ? "all caught" : "catch santa"}
       </span>
     </button>
   );

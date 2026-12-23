@@ -1,0 +1,990 @@
+/*
+  Christmas theme: Christmas night in Phnom Penh.
+
+  Turned on by <html data-season="christmas">, which a small script in
+  <head> sets only from Dec 1 to Dec 25 (config/season.ts). Outside that
+  window nothing here applies, and it never applies to print.
+
+  - .xmas-night areas (header, homepage hero, project drawings, footer) are
+    a pine-green night sky; the rest of the page is the snow under it.
+  - Warm gold is only ever light. Red is only for links, Santa and presents.
+  - Snow falls in the homepage sky only, behind the text.
+*/
+.xmas-only {
+  display: none;
+}
+
+@media screen {
+  [data-season="christmas"] {
+    --night: 168 52% 10%;
+    --horizon: 166 38% 20%;
+    --far: 166 32% 26%;
+    --near: 168 50% 8%;
+    --xmas-red: 353 72% 44%;
+    --xmas-red-deep: 353 74% 34%;
+    --xmas-gold: 42 94% 64%;
+    --page: 165 30% 97%;
+
+    --background: var(--page);
+    --foreground: 168 45% 10%;
+    --muted: 165 20% 92%;
+    --muted-foreground: 168 12% 34%;
+    --border: 165 16% 85%;
+    --brand: var(--xmas-red);
+    --ring: var(--xmas-red);
+  }
+
+  [data-season="christmas"].dark {
+    --night: 168 55% 7%;
+    --horizon: 167 42% 13%;
+    --far: 167 34% 19%;
+    --near: 168 60% 4%;
+    --xmas-red: 353 78% 60%;
+    --xmas-red-deep: 353 62% 42%;
+    --page: 168 26% 13%;
+
+    --foreground: 150 20% 94%;
+    --muted: 168 18% 20%;
+    --muted-foreground: 160 10% 70%;
+    --popover: 168 22% 12%;
+    --card: 168 22% 12%;
+    --border: 168 14% 25%;
+  }
+
+  /* Anything drawn on the night sky, in light and dark mode alike. */
+  [data-season="christmas"] :is(.xmas-night, .crop-marks) {
+    --background: var(--night);
+    --foreground: 150 30% 96%;
+    --muted: 168 40% 16%;
+    --muted-foreground: 158 16% 74%;
+    --border: 166 28% 24%;
+    --ring: var(--xmas-gold);
+    color: hsl(var(--foreground));
+    background: hsl(var(--night));
+  }
+
+  [data-season="christmas"] .xmas-only {
+    display: block;
+  }
+
+  [data-season="christmas"] .xmas-hide {
+    display: none;
+  }
+
+  /* ---------- Page ---------- */
+
+  [data-season="christmas"] .ink-link {
+    text-decoration-color: hsl(var(--xmas-red) / 0.55);
+  }
+
+  [data-season="christmas"] .ink-link:hover {
+    text-decoration-color: hsl(var(--xmas-red));
+  }
+
+  [data-season="christmas"] .xmas-night .ink-link {
+    text-decoration-color: hsl(var(--xmas-gold) / 0.6);
+  }
+
+  [data-season="christmas"] .xmas-night .ink-link:hover {
+    text-decoration-color: hsl(var(--xmas-gold));
+  }
+
+  /* Newest entry in the career log is the lit bulb. */
+  [data-season="christmas"] .log-dot.bg-foreground {
+    border-color: hsl(var(--xmas-red));
+    background: hsl(var(--xmas-red));
+  }
+
+  /* Project drawings: a window on the night with snow on its top edge. */
+  [data-season="christmas"] .crop-marks {
+    position: relative;
+    overflow: hidden;
+    color: hsl(var(--muted-foreground));
+  }
+
+  [data-season="christmas"] .crop-marks::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 12px;
+    background: hsl(var(--page));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H280V6C262 11 246 3 226 5S196 12 172 8 138 2 116 5 84 11 62 8 24 2 0 8Z'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+
+  /* Project covers are beige and orange drawings; shift them to pine. */
+  [data-season="christmas"] .figure-frame img[src*="/covers/"] {
+    filter: hue-rotate(125deg) saturate(0.8);
+  }
+
+  /* ---------- Header and footer ---------- */
+
+  [data-season="christmas"] .xmas-header {
+    position: relative;
+    z-index: 55; /* the phone menu opens over the sky, its text and Santa */
+    padding-bottom: 46px;
+  }
+
+  [data-season="christmas"] .xmas-lights {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    height: 34px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .xmas-lights svg {
+    flex: none;
+    width: 150px;
+    height: 34px;
+  }
+
+  .xmas-wire {
+    stroke: hsl(150 20% 90% / 0.35);
+    stroke-width: 1;
+  }
+
+  .xmas-bulb {
+    fill: hsl(var(--xmas-gold));
+    animation: twinkle 5s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 0.45;
+    }
+  }
+
+  [data-season="christmas"] .xmas-edge {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 22px;
+    fill: hsl(var(--page));
+    pointer-events: none;
+  }
+
+  /* The homepage sky carries on from the header, so no drift between them. */
+  [data-season="christmas"] body:has(.xmas-hero) .xmas-header {
+    padding-bottom: 0;
+  }
+
+  [data-season="christmas"] body:has(.xmas-hero) .xmas-header .xmas-edge {
+    display: none;
+  }
+
+  [data-season="christmas"] .xmas-footer {
+    position: relative;
+  }
+
+  [data-season="christmas"] .xmas-footer .xmas-edge {
+    top: -1px;
+    bottom: auto;
+    transform: scaleY(-1);
+  }
+
+  /* Room under the text for the gift counter. */
+  [data-season="christmas"] .xmas-footer .page-shell {
+    padding-top: 56px;
+    padding-bottom: 72px;
+    border-top: 0;
+  }
+
+  /* ---------- Homepage sky ---------- */
+
+  /* --sky: how much skyline shows under the greeting. */
+  [data-season="christmas"] .xmas-hero {
+    --sky: 160px;
+    padding-bottom: var(--sky);
+    overflow: hidden;
+    background: linear-gradient(hsl(var(--night)) 25%, hsl(var(--horizon)));
+  }
+
+  @media (min-width: 768px) {
+    [data-season="christmas"] .xmas-hero {
+      --sky: clamp(210px, 17vw, 300px);
+    }
+  }
+
+  /* Phones held sideways: less sky above the name. */
+  @media (max-height: 480px) {
+    [data-season="christmas"] .xmas-hero > .page-shell {
+      padding-top: 40px;
+    }
+  }
+
+  [data-season="christmas"] .xmas-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Phones see the palace end of the skyline, not a tiny whole city. */
+  .xmas-skyline {
+    position: absolute;
+    bottom: 10px;
+    left: calc(36vw - 531px);
+    width: 900px;
+  }
+
+  @media (min-width: 768px) {
+    .xmas-skyline {
+      left: calc(100% - 986px);
+      width: 1200px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .xmas-skyline {
+      left: 0;
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .xmas-skyline {
+      left: -4%;
+      width: 104%;
+    }
+  }
+
+  .xmas-far {
+    fill: hsl(var(--far));
+  }
+
+  .xmas-near {
+    fill: hsl(var(--near));
+  }
+
+  .xmas-window {
+    fill: hsl(var(--xmas-gold) / 0.85);
+  }
+
+  .xmas-scene .xmas-edge {
+    height: clamp(24px, 3vw, 44px);
+  }
+
+  .xmas-snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .xmas-snow span {
+    position: absolute;
+    top: -8px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: hsl(150 30% 96% / 0.75);
+    animation: snowfall linear infinite;
+  }
+
+  @keyframes snowfall {
+    to {
+      transform: translate(var(--drift), 720px);
+    }
+  }
+
+  [data-season="christmas"] .xmas-hero-copy {
+    position: relative;
+    z-index: 51; /* Santa (50) flies behind the name */
+  }
+
+  [data-season="christmas"] body:has(.xmas-santa) .xmas-hero-copy {
+    pointer-events: none;
+  }
+
+  [data-season="christmas"] .xmas-hero h1 {
+    font-size: clamp(2.25rem, 1.55rem + 3vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  [data-season="christmas"] .xmas-hero h1 + p {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .xmas-greeting {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: hsl(var(--xmas-gold));
+  }
+
+  /* Leaves room for the palm. */
+  @media (max-width: 767px) {
+    .xmas-greeting {
+      max-width: 15rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* ---------- Sugar palm ---------- */
+
+  [data-season="christmas"] .xmas-palm {
+    position: absolute;
+    right: 8px;
+    bottom: calc(-1 * var(--sky) + 14px);
+    width: 96px;
+    aspect-ratio: 160 / 310;
+  }
+
+  @media (max-width: 359px) {
+    [data-season="christmas"] .xmas-palm {
+      width: 82px;
+    }
+
+    .xmas-greeting {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    [data-season="christmas"] .xmas-palm {
+      right: 20px;
+      width: 172px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    [data-season="christmas"] .xmas-palm {
+      right: 32px;
+      width: 206px;
+    }
+  }
+
+  .xmas-trunk {
+    fill: hsl(28 24% 30%);
+  }
+
+  .xmas-fronds .xmas-frond-back {
+    fill: hsl(161 46% 24%);
+  }
+
+  .xmas-fronds .xmas-frond-mid {
+    fill: hsl(158 42% 33%);
+  }
+
+  .xmas-fronds .xmas-frond-front {
+    fill: hsl(154 40% 45%);
+  }
+
+  .xmas-tree-button {
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .xmas-shake {
+    transform-origin: 50% 97%;
+    animation: tree-shake 0.7s ease-in-out;
+  }
+
+  @keyframes tree-shake {
+    20% {
+      transform: rotate(-4deg);
+    }
+    40% {
+      transform: rotate(3deg);
+    }
+    60% {
+      transform: rotate(-2deg);
+    }
+    80% {
+      transform: rotate(1deg);
+    }
+  }
+
+  /* ---------- Shared paint ---------- */
+
+  .xmas-red {
+    fill: hsl(353 72% 46%);
+  }
+
+  .xmas-red-deep {
+    fill: hsl(var(--xmas-red-deep));
+  }
+
+  .xmas-gold {
+    fill: hsl(var(--xmas-gold));
+  }
+
+  .xmas-white {
+    fill: hsl(150 30% 96%);
+  }
+
+  .xmas-line-red {
+    stroke: hsl(var(--xmas-red));
+  }
+
+  .xmas-line-gold {
+    stroke: hsl(var(--xmas-gold));
+  }
+
+  .xmas-bubble {
+    position: absolute;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: hsl(168 52% 10%);
+    background: hsl(var(--xmas-gold));
+    animation: bubble-pop 0.2s ease-out both;
+  }
+
+  .xmas-bubble[hidden] {
+    display: none;
+  }
+
+  .xmas-bubble-tree {
+    right: 0;
+    bottom: calc(100% + 4px);
+  }
+
+  .xmas-bubble-santa {
+    bottom: calc(100% + 2px);
+    left: 10px;
+  }
+
+  @keyframes bubble-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* ---------- Santa ----------
+     .xmas-santa slides across, .xmas-santa-swoop climbs and dips along the
+     way, .xmas-santa-bob adds a small bounce. The colors are mid-tones so
+     he reads on both the night sky and the page. */
+  .xmas-santa {
+    position: fixed;
+    top: 104px;
+    left: 0;
+    z-index: 50;
+    width: clamp(220px, 30vw, 330px);
+    aspect-ratio: 270 / 76;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    animation: santa-fly 8s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  }
+
+  /* Not in the tab order, so no focus ring after a click. */
+  .xmas-santa:focus-visible {
+    outline: none;
+  }
+
+  /* A bigger target than the drawing. */
+  .xmas-santa::before {
+    content: "";
+    position: absolute;
+    inset: -24px -12px;
+  }
+
+  .xmas-santa-swoop {
+    position: relative;
+    display: block;
+    height: 100%;
+    animation: santa-swoop 8s ease-in-out forwards;
+  }
+
+  .xmas-santa-bob {
+    display: block;
+    height: 100%;
+    animation: santa-bob 0.5s ease-in-out infinite alternate;
+  }
+
+  /* He waits under a resting mouse. Not on touch, where :hover sticks. */
+  @media (hover: hover) {
+    .xmas-santa:hover,
+    .xmas-santa:hover .xmas-santa-swoop {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Slower where hovering can't stop him. */
+  @media (hover: none), (max-width: 640px) {
+    .xmas-santa,
+    .xmas-santa-swoop {
+      animation-duration: 10s;
+    }
+  }
+
+  /* Quick entrance, slow cruise while fully on screen, quick exit. */
+  @keyframes santa-fly {
+    0% {
+      transform: translateX(-100%);
+    }
+    15% {
+      transform: translateX(4vw);
+    }
+    85% {
+      transform: translateX(calc(96vw - 100%));
+    }
+    100% {
+      transform: translateX(100vw);
+    }
+  }
+
+  @keyframes santa-swoop {
+    0% {
+      transform: translateY(60px) rotate(-8deg);
+    }
+    30% {
+      transform: translateY(0) rotate(1deg);
+    }
+    55% {
+      transform: translateY(16px) rotate(3deg);
+    }
+    78% {
+      transform: translateY(6px) rotate(-3deg);
+    }
+    100% {
+      transform: translateY(-90px) rotate(-12deg);
+    }
+  }
+
+  @keyframes santa-bob {
+    to {
+      transform: translateY(-3px);
+    }
+  }
+
+  .xmas-deer {
+    fill: hsl(28 44% 48%);
+  }
+
+  .xmas-deer-line {
+    stroke: hsl(28 44% 48%);
+    stroke-width: 2.6;
+  }
+
+  .xmas-antler {
+    stroke: hsl(34 42% 60%);
+    stroke-width: 1.5;
+  }
+
+  .xmas-sack {
+    fill: hsl(32 34% 56%);
+  }
+
+  .xmas-face {
+    fill: hsl(24 60% 80%);
+  }
+
+  .xmas-coat {
+    fill: hsl(353 72% 52%);
+  }
+
+  .xmas-coat-line {
+    stroke: hsl(353 72% 52%);
+    stroke-width: 4.5;
+  }
+
+  .xmas-deer-legs-front,
+  .xmas-deer-legs-back,
+  .xmas-santa-arm {
+    transform-box: fill-box;
+    animation: gallop 0.5s ease-in-out infinite alternate;
+    animation-delay: var(--lag, 0s);
+  }
+
+  .xmas-deer-legs-front {
+    transform-origin: 0% 0%;
+  }
+
+  .xmas-deer-legs-back {
+    transform-origin: 100% 0%;
+    animation-direction: alternate-reverse;
+  }
+
+  .xmas-santa-arm {
+    transform-origin: 100% 100%;
+  }
+
+  @keyframes gallop {
+    from {
+      transform: rotate(14deg);
+    }
+    to {
+      transform: rotate(-16deg);
+    }
+  }
+
+  /* Gold dust behind the sleigh. */
+  .xmas-trail {
+    position: fixed;
+    z-index: 49;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: hsl(var(--xmas-gold));
+    animation: trail-fade 1.1s ease-out forwards;
+  }
+
+  @keyframes trail-fade {
+    to {
+      transform: translate(var(--dx), 26px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Paper confetti and the falling present ---------- */
+
+  .xmas-confetti,
+  .xmas-drop {
+    position: fixed;
+    z-index: 80;
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  .xmas-confetti {
+    width: 7px;
+    height: 12px;
+    background: hsl(var(--xmas-gold));
+    animation: confetti 1.1s cubic-bezier(0.15, 0.8, 0.4, 1) forwards;
+  }
+
+  .xmas-confetti[data-kind="1"] {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(var(--xmas-red));
+  }
+
+  .xmas-confetti[data-kind="2"] {
+    width: 4px;
+    height: 16px;
+    background: hsl(150 30% 96%);
+  }
+
+  .xmas-confetti[data-kind="3"] {
+    background: hsl(158 42% 42%);
+  }
+
+  @keyframes confetti {
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(var(--dx), var(--dy)) rotate(var(--spin));
+      opacity: 0;
+    }
+  }
+
+  .xmas-drop {
+    width: 22px;
+    height: 20px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--xmas-red)) 40%,
+      hsl(var(--xmas-gold)) 40% 60%,
+      hsl(var(--xmas-red)) 60%
+    );
+    animation: gift-drop 1.4s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+  }
+
+  @keyframes gift-drop {
+    85% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(var(--fall)) rotate(200deg);
+      opacity: 0;
+    }
+  }
+
+  .xmas-summon {
+    cursor: pointer;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  /* ---------- Gift surprise ----------
+     The page shakes loose and slumps, a present drops in and opens, then
+     everything springs back (components/common/gift-surprise.tsx). */
+  [data-surprise] .xmas-stage {
+    overflow-x: clip;
+  }
+
+  [data-surprise] :is(#main > * > *, .xmas-footer) {
+    --tilt: 3deg;
+    --drop: 70px;
+  }
+
+  [data-surprise] #main > * > :nth-child(even) {
+    --tilt: -4deg;
+    --drop: 120px;
+  }
+
+  [data-surprise="break"] :is(#main > * > *, .xmas-footer) {
+    animation: ui-break 0.9s cubic-bezier(0.5, 0, 0.7, 0.4) forwards;
+  }
+
+  [data-surprise="restore"] :is(#main > * > *, .xmas-footer) {
+    animation: ui-restore 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) forwards;
+  }
+
+  @keyframes ui-break {
+    8% {
+      transform: translateX(-8px);
+    }
+    16% {
+      transform: translateX(7px);
+    }
+    24% {
+      transform: translateX(-5px);
+    }
+    32% {
+      transform: translateX(4px);
+    }
+    100% {
+      transform: translateY(var(--drop)) rotate(var(--tilt));
+    }
+  }
+
+  @keyframes ui-restore {
+    from {
+      transform: translateY(var(--drop)) rotate(var(--tilt));
+    }
+  }
+
+  /* Santa waits in the air while the present opens. */
+  [data-surprise] :is(.xmas-santa, .xmas-santa-swoop) {
+    animation-play-state: paused;
+  }
+
+  .xmas-surprise {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    align-content: safe center;
+    justify-items: center;
+    gap: clamp(12px, 3vh, 28px);
+    padding: 24px 20px;
+    overflow-y: auto;
+    text-align: center;
+    color: hsl(150 30% 96%);
+    background: hsl(168 52% 8% / 0.96);
+    cursor: pointer;
+    animation: surprise-in 0.4s ease-out 0.25s both;
+  }
+
+  .xmas-surprise[data-phase="closing"] {
+    pointer-events: none; /* let a quick next click reach Santa */
+    animation: surprise-out 0.35s ease-in forwards;
+  }
+
+  @keyframes surprise-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes surprise-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .xmas-box {
+    width: clamp(96px, min(40vw, 30vh), 210px);
+    overflow: visible;
+    animation: box-drop 1.2s cubic-bezier(0.3, 1.1, 0.5, 1) 0.25s both;
+  }
+
+  @media (max-height: 480px) {
+    .xmas-surprise {
+      padding-top: 40px;
+    }
+
+    .xmas-box {
+      width: 76px;
+    }
+  }
+
+  @keyframes box-drop {
+    0% {
+      transform: translateY(-90vh) rotate(-18deg);
+    }
+    45% {
+      transform: none;
+    }
+    58% {
+      transform: rotate(-4deg);
+    }
+    70% {
+      transform: rotate(4deg);
+    }
+    82% {
+      transform: rotate(-5deg);
+    }
+    92% {
+      transform: rotate(4deg);
+    }
+  }
+
+  .xmas-surprise:not([data-phase="drop"]) .xmas-box-lid {
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+    animation: lid-off 0.5s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+  }
+
+  @keyframes lid-off {
+    to {
+      transform: translate(26px, -22px) rotate(24deg);
+    }
+  }
+
+  .xmas-surprise-reveal {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    max-width: 640px;
+    opacity: 0;
+  }
+
+  .xmas-surprise:not([data-phase="drop"]) .xmas-surprise-reveal {
+    animation: reveal-in 0.4s ease-out 0.1s both;
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .xmas-surprise-label,
+  .xmas-surprise-hint {
+    font-size: 14px;
+    color: hsl(158 16% 74%);
+  }
+
+  .xmas-surprise-gift {
+    font-size: clamp(26px, min(6.5vw, 9vh), 54px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /* One bulb per present; caught ones are lit. */
+  .xmas-progress {
+    display: flex;
+    gap: 14px;
+    padding: 6px 0;
+  }
+
+  .xmas-progress i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: hsl(166 28% 26%);
+  }
+
+  .xmas-progress i[data-lit] {
+    background: hsl(var(--xmas-gold));
+    box-shadow: 0 0 0 4px hsl(var(--xmas-gold) / 0.18);
+  }
+
+  .xmas-surprise-note {
+    max-width: 440px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .xmas-surprise-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .xmas-surprise-links a {
+    padding-block: 12px;
+    color: hsl(var(--xmas-gold));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ---------- Gift counter ---------- */
+
+  .xmas-counter {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: hsl(168 52% 10%);
+    background: hsl(var(--xmas-gold));
+    cursor: pointer;
+    transition: background 0.15s;
+    animation: bubble-pop 0.25s ease-out both;
+  }
+
+  .xmas-counter:hover {
+    background: hsl(42 96% 72%);
+  }
+
+  .xmas-counter svg {
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+  }
+
+  .xmas-counter .xmas-gold {
+    fill: hsl(150 30% 96%);
+  }
+
+  .xmas-counter .xmas-line-gold {
+    stroke: hsl(var(--xmas-red));
+  }
+
+  .xmas-counter-note {
+    font-weight: 400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-snow,
+    .xmas-summon {
+      display: none;
+    }
+
+    .xmas-bulb {
+      animation: none;
+    }
+  }
+}

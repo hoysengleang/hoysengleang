@@ -21,8 +21,16 @@ const SANTA_LINES = [
   "nice list? it's giving yes ✨",
 ];
 
+// On the homepage he flies between the greeting and the skyline. Anywhere
+// else, or once that part is scrolled away, the stylesheet's default is used.
+function overTheRooftops() {
+  const greeting = document.querySelector(".xmas-hero-copy");
+  if (!greeting) return undefined;
+  const top = greeting.getBoundingClientRect().bottom + 42; // room for his label
+  return top > 104 && top + 60 < window.innerHeight ? top : undefined;
+}
 
-// Santa's sleigh crosses the top of the screen once per browser session,
+// Santa's sleigh crosses the screen once per browser session,
 // only while the Christmas theme is on (see config/season.ts). Click him
 // mid-flight for a present; the footer button calls him back on purpose.
 export function SantaFlyby() {
@@ -30,11 +38,13 @@ export function SantaFlyby() {
   // restarts the animation if he's summoned mid-flight.
   const [flight, setFlight] = React.useState(0);
   const [line, setLine] = React.useState<string | null>(null);
+  const [top, setTop] = React.useState<number>();
   const clicks = React.useRef(0);
 
   React.useEffect(() => {
     const summon = () => {
       setLine(null);
+      setTop(overTheRooftops());
       setFlight((n) => n + 1);
     };
     window.addEventListener(SUMMON_SANTA, summon);
@@ -49,7 +59,9 @@ export function SantaFlyby() {
     } catch {
       // Storage blocked (private mode etc.): fly anyway, just not remembered.
     }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (!seen && !reduced) summon();
 
     return () => window.removeEventListener(SUMMON_SANTA, summon);
@@ -62,7 +74,7 @@ export function SantaFlyby() {
     if (!flight) return;
     const id = setInterval(() => {
       const box = sleigh.current?.getBoundingClientRect();
-      if (box) trail(box.left + box.width * 0.04, box.top + box.height * 0.8);
+      if (box) trail(box.left + box.width * 0.04, box.top + box.height * 0.82);
     }, 70);
     return () => clearInterval(id);
   }, [flight]);
@@ -75,11 +87,12 @@ export function SantaFlyby() {
       type="button"
       tabIndex={-1}
       aria-hidden
-      className="xmas-santa"
+      className="xmas-santa print:hidden"
+      style={{ top }}
       onClick={(event) => {
         const gift = catchGift();
         dropGift(event.clientX, event.clientY);
-        burst(event.clientX, event.clientY, ["✨", "⭐", "❄️"], 8);
+        burst(event.clientX, event.clientY, 10);
         setLine(SANTA_LINES[clicks.current++ % SANTA_LINES.length]);
         setTimeout(() => openGift(gift), 350);
       }}
@@ -94,7 +107,7 @@ export function SantaFlyby() {
         {line ? (
           <span className="xmas-bubble xmas-bubble-santa">{line}</span>
         ) : (
-          <span className="xmas-bubble xmas-bubble-santa xmas-hint">
+          <span className="xmas-bubble xmas-bubble-santa">
             tap me for a gift 🎁
           </span>
         )}
@@ -114,44 +127,48 @@ export function SummonSanta() {
       className="xmas-summon ink-link"
       onClick={() => window.dispatchEvent(new Event(SUMMON_SANTA))}
     >
-      summon santa 🛷
+      summon santa
     </button>
   );
 }
 
-function Reindeer({ x, lag, rudolph }: { x: number; lag: number; rudolph?: boolean }) {
+function Reindeer({
+  x,
+  y,
+  lag,
+  rudolph,
+}: {
+  x: number;
+  y: number;
+  lag: number;
+  rudolph?: boolean;
+}) {
   return (
-    <g transform={`translate(${x} 4) scale(0.95)`}>
-      <g className="deer" style={{ "--lag": `${lag}s` } as React.CSSProperties}>
-        <path
-          d="M8 34 q2 -6 12 -6 h10 q6 0 8 4 q1 5 -4 7 h-20 q-6 0 -6 -5z"
-          className="xmas-fur"
-        />
-        <path d="M8 32 l-4 -4" />
-        <path className="deer-legs-front" d="M33 38 l6 6 l4 1 M29 39 l4 8" />
-        <path className="deer-legs-back" d="M13 38 l-6 5 l-4 -1 M17 39 l-2 8" />
-        <g className="deer-head">
-          <path d="M33 30 l5 -10 l5 2 l-3 9" className="xmas-fur" />
-          <path
-            d="M38 20 q3 -5 8 -3 l7 4 q2 2 -1 3 l-7 0 q-4 1 -7 -4z"
-            className="xmas-fur"
-          />
-          <path d="M40 18 l-5 -2 l4 4" />
-          {/* big branching antlers, so nobody mistakes them for horses */}
-          <path d="M41 16 c-1 -6 -5 -10 -11 -11 M35 8 l1 -6 M32 6 l-4 -4" />
-          <path d="M44 16 c1 -6 4 -9 9 -11 M48 9 l-1 -6 M51 6 l5 -3" />
-          <circle cx="45" cy="19" r="0.7" fill="currentColor" stroke="none" />
-          {rudolph && (
-            <circle
-              cx="53.5"
-              cy="22"
-              r="2.6"
-              className="xmas-red xmas-nose"
-              stroke="none"
-            />
-          )}
-        </g>
+    <g
+      transform={`translate(${x} ${y}) scale(1.15)`}
+      style={{ "--lag": `${lag}s` } as React.CSSProperties}
+    >
+      <g className="xmas-antler">
+        <path d="M43 7 C41 2 37 0 32 -1 M39 2 L38 -4 M35.5 0 L31 -5" />
+        <path d="M45 6.5 C46 2 49 0 53 -2 M47.5 2 L47 -4 M50.5 -1 L52 -6" />
       </g>
+      <path
+        className="xmas-deer-line xmas-deer-legs-back"
+        d="M15 28 L8 34 L1 33 M18 29 L13 37 L6 40"
+      />
+      <path
+        className="xmas-deer-line xmas-deer-legs-front"
+        d="M37 27 L46 30 L45 37 M34 28 L42 35 L39 41"
+      />
+      <path
+        className="xmas-deer"
+        d="M10 26 C12 20 20 19 28 20 C33 20.5 36 18 38 14 L41 8.5 C42.5 6 45 5.5 47.5 6.5 L53.5 9.5 C55 10.5 54.5 12.7 52.5 12.8 L47.5 13.5 C46 18 44 23 41 27 C38.5 30.5 34 32 28 31 C22 30.2 17 32 13 31 C9 30 8.5 28.5 10 26 Z"
+      />
+      <path
+        className="xmas-deer"
+        d="M12 24 L5.5 20 L9 28 Z M42.5 8.5 L36.5 7 L41 11.5 Z"
+      />
+      {rudolph && <circle cx="54" cy="10.5" r="2.6" className="xmas-coat" />}
     </g>
   );
 }
@@ -159,49 +176,62 @@ function Reindeer({ x, lag, rudolph }: { x: number; lag: number; rudolph?: boole
 function Sleigh() {
   return (
     <svg
-      viewBox="0 0 270 70"
+      viewBox="0 0 270 76"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={1.2}
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-full w-full"
     >
       {/* reins */}
       <path
-        d="M56 33 Q105 28 146 40 M178 40 h26"
-        strokeDasharray="3 2"
-        className="xmas-reins"
+        d="M64 38 Q100 46 146 36 M172 36 Q190 40 214 30"
+        strokeWidth={1.2}
+        className="xmas-line-gold"
       />
-      <Reindeer x={140} lag={-0.22} />
-      <Reindeer x={200} lag={0} rudolph />
+      <Reindeer x={122} y={14} lag={-0.25} />
+      <Reindeer x={192} y={8} lag={0} rudolph />
 
-      {/* sack of presents */}
-      <path d="M14 44 q-4 -16 8 -20 q12 2 10 20 z" className="xmas-sack" />
-      {/* the present you can grab: bounces and glows */}
-      <g className="santa-gift">
-        <rect x="15" y="12" width="13" height="11" rx="1" className="xmas-green" />
-        <path d="M21.5 12 v11 M15 17.5 h13" className="xmas-ribbon" />
-        <path d="M21.5 12 q-4 -5 -5 -1 q1 2 5 1 q4 -5 5 -1 q-1 2 -5 1" className="xmas-ribbon" />
-      </g>
+      {/* sack, with a present on top */}
+      <rect x="22" y="9" width="15" height="13" className="xmas-coat" />
+      <path d="M29.5 9 V22" strokeWidth={2.4} className="xmas-line-gold" />
+      <path
+        d="M16 46 C8 30 16 19 29 19 C42 19 46 32 42 46 Z"
+        className="xmas-sack"
+      />
+
       {/* Santa */}
-      <path d="M34 44 q0 -16 11 -16 q11 0 11 16 z" className="xmas-red" />
-      <circle cx="45" cy="21" r="6" className="xmas-face" />
-      <path d="M39 22 q6 12 12 0" className="xmas-beard" />
-      <path d="M39 17 q5 -13 15 -4 l5 7 z" className="xmas-red" />
-      <path d="M38.5 17.5 h12" strokeWidth={2.4} className="xmas-trim" />
-      <circle cx="59.5" cy="20.5" r="2.2" className="xmas-beard" />
-      <g className="santa-arm">
-        <path d="M37 34 l-7 -10" strokeWidth={3} className="xmas-arm" />
-        <circle cx="29.5" cy="23" r="2.4" className="xmas-mitten" />
+      <path
+        d="M40 48 C40 33 46 27 55 27 C64 27 69 35 69 48 Z"
+        className="xmas-coat"
+      />
+      <path d="M60 36 L67 38" className="xmas-coat-line" />
+      <g className="xmas-santa-arm">
+        <path d="M46 34 L39 24" className="xmas-coat-line" />
+        <circle cx="38.5" cy="22.5" r="2.8" className="xmas-white" />
       </g>
+      <circle cx="56" cy="20" r="6" className="xmas-face" />
+      <path
+        d="M49.5 20 C49 30 54 34 58 33 C63 32 64 26 62.5 21 C59 24 53 24 49.5 20 Z"
+        className="xmas-white"
+      />
+      <path
+        d="M49 16 C50 6 40 5 41 13 C44 11 47 13 49 16 Z"
+        className="xmas-coat"
+      />
+      <path d="M49 16 C49 7 60 5 63 15 Z" className="xmas-coat" />
+      <path d="M49.5 16 H63" strokeWidth={3.4} stroke="hsl(150 30% 96%)" />
+      <circle cx="41" cy="14" r="2.6" className="xmas-white" />
 
       {/* sleigh */}
       <path
-        d="M8 34 h10 v10 h58 v-10 h10 v10 q0 12 -12 12 h-54 q-12 0 -12 -12 z"
+        d="M4 30 C10 28 14 32 16 38 C18 43 23 44 30 44 H72 C80 44 84 40 88 32 C91 25 99 23 103 28 C97 28 97 33 96 38 C94 52 86 60 72 60 H32 C18 60 10 52 9 41 C8.5 36 8 31 4 30 Z"
         className="xmas-red"
       />
-      <path d="M22 56 v6 M68 56 v6 M4 62 h80 q10 0 10 -9" />
+      <path
+        d="M16 38 C18 43 23 44 30 44 H72 C80 44 84 40 88 32 M34 60 V68 M72 60 V68 M12 68 H92 C102 68 108 62 107 54"
+        strokeWidth={2.4}
+        className="xmas-line-gold"
+      />
     </svg>
   );
 }
