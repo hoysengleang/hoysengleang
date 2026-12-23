@@ -4,10 +4,9 @@
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function spawn(className: string, text: string, x: number, y: number) {
+function spawn(className: string, x: number, y: number) {
   const el = document.createElement("span");
   el.className = className;
-  el.textContent = text;
   el.setAttribute("aria-hidden", "true");
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
@@ -16,35 +15,32 @@ function spawn(className: string, text: string, x: number, y: number) {
   return el;
 }
 
-// Emoji flying out in a ring from (x, y).
-export function burst(
-  x: number,
-  y: number,
-  emojis: string[],
-  count = 12,
-  spread = 60
-) {
+const KINDS = 4; // confetti shapes and colors, see .xmas-confetti
+
+// Paper confetti flying out in a ring from (x, y).
+export function burst(x: number, y: number, count = 14, spread = 60) {
   if (reducedMotion()) return;
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const distance = spread * (0.8 + Math.random());
-    const el = spawn("xmas-burst", emojis[i % emojis.length], x, y);
+    const distance = spread * (0.7 + Math.random());
+    const el = spawn("xmas-confetti", x, y);
+    el.dataset.kind = String(i % KINDS);
     el.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    el.style.setProperty("--dy", `${Math.sin(angle) * distance - 30}px`);
-    el.style.setProperty("--spin", `${(Math.random() - 0.5) * 120}deg`);
+    el.style.setProperty("--dy", `${Math.sin(angle) * distance + 20}px`);
+    el.style.setProperty("--spin", `${(Math.random() - 0.5) * 720}deg`);
   }
 }
 
 // A present falling out of the sky from (x, y).
 export function dropGift(x: number, y: number) {
   if (reducedMotion()) return;
-  const el = spawn("xmas-drop", "🎁", x, y);
+  const el = spawn("xmas-drop", x, y);
   el.style.setProperty("--fall", `${window.innerHeight - y - 30}px`);
 }
 
 // One speck of gold dust behind the sleigh.
 export function trail(x: number, y: number) {
-  const el = spawn("xmas-trail", ["✦", "✧", "•"][Math.floor(Math.random() * 3)], x, y);
+  const el = spawn("xmas-trail", x, y);
   el.style.setProperty("--dx", `${(Math.random() - 0.5) * 24}px`);
 }
 

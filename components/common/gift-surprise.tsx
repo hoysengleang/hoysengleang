@@ -3,10 +3,9 @@
 import Link from "next/link";
 import * as React from "react";
 
-import { GIFTS } from "@/lib/christmas-gifts";
+import { GiftBox } from "@/components/common/christmas";
 import { GiftDetail, OPEN_GIFT, burst } from "@/lib/christmas-fx";
-
-const CONFETTI = ["🎉", "✨", "🎊", "💫", "⭐", "❄️", "🎁"];
+import { GIFTS } from "@/lib/christmas-gifts";
 
 // How long each step lasts, in ms.
 const DROP = 1300; // box falls in and wobbles
@@ -16,8 +15,8 @@ const RESTORE = 700; // page pieces spring back
 type Phase = "drop" | "open" | "closing";
 
 // Full-screen gift reveal. The page "breaks" (html[data-surprise="break"]
-// tilts and drops the header, sections and footer), a giant present
-// falls in and bursts open, then everything springs back
+// tilts and drops the sections and footer), a present falls in and its
+// lid flies off, then everything springs back
 // (data-surprise="restore") and the attribute is removed. Catching the
 // last gift shows a thank-you note that stays until it's dismissed.
 export function GiftSurprise() {
@@ -49,11 +48,11 @@ export function GiftSurprise() {
           setPhase("open");
           const x = innerWidth / 2;
           const y = innerHeight / 2 - 40;
-          burst(x, y, CONFETTI, 42, 260);
+          burst(x, y, 42, 260);
           if (gift.finale) {
             timers.current.push(
-              setTimeout(() => burst(x, y, CONFETTI, 42, 380), 350),
-              setTimeout(() => burst(x, y, ["🏆", "🎄", "✨"], 24, 340), 700)
+              setTimeout(() => burst(x, y, 42, 380), 350),
+              setTimeout(() => burst(x, y, 24, 340), 700)
             );
           }
         }, DROP),
@@ -84,13 +83,11 @@ export function GiftSurprise() {
       role="dialog"
       aria-modal="true"
       aria-label="Your gift from Santa"
-      className="xmas-surprise"
+      className="xmas-surprise print:hidden"
       data-phase={phase}
       onClick={() => phase !== "closing" && close()}
     >
-      <span aria-hidden className="xmas-surprise-box">
-        {detail.finale ? "🏆" : "🎁"}
-      </span>
+      <GiftBox />
       <div className="xmas-surprise-reveal" aria-live="polite">
         {detail.finale ? (
           <>
@@ -113,13 +110,29 @@ export function GiftSurprise() {
         ) : (
           <>
             <span className="xmas-surprise-label">
-              santa says you unwrapped · {detail.caught}/{GIFTS.length}
+              santa says you unwrapped
             </span>
             <strong className="xmas-surprise-gift">{detail.gift}</strong>
+            <Progress caught={detail.caught} />
           </>
         )}
         <span className="xmas-surprise-hint">tap anywhere to go back</span>
       </div>
     </div>
+  );
+}
+
+// A string of bulbs, one per present; caught ones are lit.
+function Progress({ caught }: { caught: number }) {
+  return (
+    <span
+      role="img"
+      aria-label={`${caught} of ${GIFTS.length} gifts caught`}
+      className="xmas-progress"
+    >
+      {GIFTS.map((gift, i) => (
+        <i key={gift} data-lit={i < caught ? "" : undefined} />
+      ))}
+    </span>
   );
 }

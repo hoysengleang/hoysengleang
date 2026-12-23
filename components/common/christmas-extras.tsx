@@ -6,10 +6,10 @@ import { siteConfig } from "@/config/site";
 
 const AWAY_TITLE = "come back, santa's waiting 🎅";
 
-const TREE_ICON =
+const STAR_ICON =
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎄</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0c2722"/><path d="M16 4.5l3.3 7.6 8.200.7-6.200 5.400 1.900 8-7.200-4.300-7.200 4.300 1.900-8-6.200-5.400 8.200-.7z" fill="#fac94d"/></svg>`
   );
 
 const SANTA_ART = String.raw`
@@ -21,7 +21,7 @@ const SANTA_ART = String.raw`
 `;
 
 // Christmas touches outside the page itself: a note for whoever opens
-// DevTools, a tree favicon, and a tab title that calls people back.
+// DevTools, a star favicon, and a tab title that calls people back.
 export function ChristmasExtras() {
   React.useEffect(() => {
     if (document.documentElement.dataset.season !== "christmas") return;
@@ -38,7 +38,7 @@ export function ChristmasExtras() {
       document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')
     );
     const originals = icons.map((link) => link.href);
-    icons.forEach((link) => (link.href = TREE_ICON));
+    icons.forEach((link) => (link.href = STAR_ICON));
 
     let title = document.title;
     const onVisibility = () => {

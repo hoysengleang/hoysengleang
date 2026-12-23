@@ -1,4 +1,4 @@
-import { ChristmasLights, ChristmasSnow } from "@/components/common/christmas";
+import { ChristmasLights, SnowEdge } from "@/components/common/christmas";
 import { ChristmasExtras } from "@/components/common/christmas-extras";
 import { GiftCounter } from "@/components/common/gift-counter";
 import { GiftSurprise } from "@/components/common/gift-surprise";
@@ -20,11 +20,11 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
       >
         Skip to content
       </a>
-      <header className="print:hidden">
+      <header className="xmas-night xmas-header print:hidden">
         <MainNav items={routesConfig.mainNav} />
         <ChristmasLights />
+        <SnowEdge />
       </header>
-      <ChristmasSnow />
       <SantaFlyby />
       <GiftSurprise />
       <GiftCounter />

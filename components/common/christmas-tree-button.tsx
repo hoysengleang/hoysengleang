@@ -28,28 +28,29 @@ export function ChristmasTreeButton() {
     <div className="relative h-full w-full">
       <button
         type="button"
-        aria-label="Shake the Christmas tree"
+        aria-label="Shake the Christmas palm tree"
         className="xmas-tree-button h-full w-full"
         onClick={(event) => {
           const box = event.currentTarget.getBoundingClientRect();
-          burst(box.left + box.width / 2, box.top + box.height / 3, [
-            "🎁",
-            "✨",
-            "❄️",
-            "⭐",
-            "🎄",
-          ]);
+          burst(box.left + box.width / 2, box.top + box.height / 4);
           setShake((n) => n + 1);
           setLine(TREE_LINES[shake % TREE_LINES.length]);
           clearTimeout(timer.current);
           timer.current = setTimeout(() => setLine(null), 2200);
         }}
       >
-        <span key={shake} className={shake ? "xmas-shake block h-full" : "block h-full"}>
+        <span
+          key={shake}
+          className={shake ? "xmas-shake block h-full" : "block h-full"}
+        >
           <ChristmasTree />
         </span>
       </button>
-      <span aria-live="polite" className="xmas-bubble xmas-bubble-tree" hidden={!line}>
+      <span
+        aria-live="polite"
+        className="xmas-bubble xmas-bubble-tree"
+        hidden={!line}
+      >
         {line}
       </span>
     </div>
