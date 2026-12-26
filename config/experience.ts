@@ -44,6 +44,60 @@ export interface ExperienceInterface {
 
 export const Experiences: ExperienceInterface[] = [
   {
+    id: "agentreins",
+    companyName: "agentreins",
+    type: "Personal Project",
+    category: ["Developer Tools", "AI & Search"],
+    shortDescription:
+      "A live office for Claude Code and Codex agents. See what every sub-agent is doing, set limits, and stop just the one that is stuck.",
+    githubLink: "https://github.com/hoysengleang/agentreins",
+    websiteLink: "https://www.npmjs.com/package/agentreins-office",
+    techStack: ["Typescript", "Node.js", "SQLite"],
+    startDate: new Date("2026-12-21"),
+    endDate: new Date(),
+    companyLogoImg: "/experience/covers/agentreins.svg",
+    featured: true,
+    highlight:
+      "In a small test, a stuck sub-agent stopped after 5 tool calls every time with the loop brake on. With it off, the runs took 9, 16 and 20.",
+    install: "npx agentreins-office",
+    pagesInfoArr: [],
+    descriptionDetails: {
+      paragraphs: [
+        "agentreins is a web page that runs on your own computer and shows your coding agents at work. The lead agent has the big desk, its sub-agents sit around it, and you can see what each one is doing.",
+        "It is also a set of brakes. A sub-agent can have a limit in tool calls, minutes or dollars. If it makes the same call again and again, it raises its hand and asks you what to do. You can stop one agent and the rest of the team carries on.",
+        "It connects through the hooks that Claude Code and Codex already have. If the office is closed, the agents work as normal.",
+        "Some things differ in Codex: there are no dollar limits, because its hooks don't report cost. So far it has only been used with live agents on Linux; the automated tests also pass on macOS and Windows.",
+      ],
+      bullets: [
+        "Limits per sub-agent: told to wrap up at 80%, asked for a report at 100%, then stopped",
+        "Loop brake for an agent that repeats the same call without editing a file",
+        "Stop one agent or a whole team at its next step",
+        "Approve or deny requests, with warnings on risky commands",
+        "Tokens and cost per agent, and a budget per team (Claude Code only)",
+        "Timeline with replay, and a searchable log",
+        "Runs on your computer only: no account, no cloud, no runtime dependencies",
+      ],
+    },
+    caseStudy: {
+      problem:
+        "I use sub-agents in Claude Code and Codex, and I could never really tell what they were doing.",
+      role: "I built the hooks, the local server and its storage, the limits and the loop brake, the office page, and the npm package and Claude Code plugin.",
+      approach: [
+        "Used the hooks the coding tools already have, so agents don't need to be changed and carry on if the office is closed.",
+        "Gave each sub-agent its own limits, so a stuck one doesn't take the team down with it.",
+        "Tested with real Claude Code agents, which showed that they took the user's typed answers for an attack.",
+        "Introduced the tool to each team at the start and marked the user's words. Before, 0 of 3 agents followed the answer. After, 10 of 10 did.",
+        "Kept only one line per event, and never file contents or tool output.",
+      ],
+      outcome:
+        "One command opens the office, and one more connects a project. The tests behind these numbers are small: few runs, tiny jobs and mostly one model.",
+      evidence: [
+        "The test setup, results and limits are written down in PROOF.md in the repository.",
+        "Released on npm as agentreins-office.",
+      ],
+    },
+  },
+  {
     id: "wslog",
     companyName: "wslog",
     type: "Personal Project",

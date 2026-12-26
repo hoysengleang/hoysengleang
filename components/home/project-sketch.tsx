@@ -180,7 +180,53 @@ function WebSocketLog() {
   );
 }
 
+function AgentOffice() {
+  return (
+    <svg {...common}>
+      {/* lead agent at the big desk */}
+      <circle cx="120" cy="14" r="6" />
+      <rect x="92" y="24" width="56" height="18" rx="2" strokeWidth="1.5" />
+      <text x="112" y="36" {...label}>
+        lead
+      </text>
+      {/* cords to the sub-agents */}
+      <path d="M104 42 C 104 56, 48 48, 48 62" />
+      <path d="M120 42 v20" />
+      <path d="M136 42 C 136 56, 192 48, 192 62" strokeDasharray="2 3" />
+      {[48, 120, 192].map((x, i) => (
+        <g key={x}>
+          <circle cx={x} cy="68" r="5" />
+          <rect
+            x={x - 22}
+            y="78"
+            width="44"
+            height="14"
+            rx="2"
+            strokeDasharray={i === 2 ? "2 2" : undefined}
+          />
+        </g>
+      ))}
+      {/* the stuck one raises its hand */}
+      <path d="M197 78 C 206 76, 208 70, 208 60" />
+      <circle cx="208" cy="57" r="2.5" />
+      <text x="214" y="60" {...label}>
+        ?
+      </text>
+      <text x="32" y="106" {...label}>
+        working
+      </text>
+      <text x="104" y="106" {...label}>
+        working
+      </text>
+      <text x="181" y="106" {...label}>
+        stuck
+      </text>
+    </svg>
+  );
+}
+
 const sketches: Record<string, () => JSX.Element> = {
+  agentreins: AgentOffice,
   wslog: WebSocketLog,
   openvisionsearch: VisualSearch,
   "knowledge-assistant": KnowledgeAssistant,

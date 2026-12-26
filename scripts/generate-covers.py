@@ -93,6 +93,11 @@ cover("wslog", 13, "websocket debugger · npm", "wslog", "Watch every WebSocket 
        ("dashboard", "live · search · export")],
       "typescript · node · ws · react · sqlite", "npx wslog-proxy")
 
+cover("agentreins", 14, "coding agents · npm", "agentreins", "See every sub-agent. Stop the one that is stuck.",
+      [("coding agent", "claude code · codex"), ("hooks", "every step"), ("brakes", "limits · loop · stop", "accent"),
+       ("local office", "one desk per agent"), ("you", "answer or stop")],
+      "typescript · node · sqlite · server-sent events", "npx agentreins-office")
+
 cover("shiftai", 5, "fine-tuning studio · open source", "ShiftAI", "Train a small model on your data, then check its homework.",
       [("your data", "docs · sheets · sql"), ("teacher LLM", "q&a + judge filter"), ("LoRA train", "peft · trl", "accent"),
        ("auto-eval", "quiz on the source"), ("export", "gguf → ollama")],
