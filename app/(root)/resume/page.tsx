@@ -17,10 +17,10 @@ const resumeProjects = [
   {
     name: "OpenVisionSearch",
     summary: "Self-hosted visual search API",
-    stack: "Python · FastAPI · OpenCLIP · Qdrant · Docker · GitHub Actions",
+    stack: "Python · FastAPI · OpenCLIP · SQLite · Docker · GitHub Actions",
     points: [
-      "Image, text and hybrid product search over HTTP; indexes from URLs, uploads, folders or S3.",
-      "Measured stock CLIP framing on 300 portrait products and switched to padded framing: Recall@1 75% → 90%.",
+      "Finds products in a shop's own catalogue from a shopper's photo, with no other service to run. On PyPI and Docker.",
+      "Tested on 28 real photos and changed the defaults: right kind of product first went from 68% to 89%.",
     ],
   },
   {

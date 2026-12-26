@@ -14,6 +14,85 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "16",
+    title: "I Was Wrong About the Crop",
+    slug: "visual-search-crop-was-right",
+    excerpt:
+      "In October I wrote that padding beats CLIP's centre-crop for product photos. Then I tested both on real photos and the result flipped. OpenVisionSearch 0.2 crops again. Here is what my first benchmark got wrong.",
+    content: `# I Was Wrong About the Crop
+
+In October I wrote about [the crop that was costing me 15 points of recall](/blog/visual-search-padding-vs-centre-crop). CLIP normally cuts the centre square out of every image. I replaced that with padding, which keeps the whole picture, and Recall@1 went from 75% to 90%.
+
+OpenVisionSearch 0.2 goes back to the crop. I still have the numbers from that post. They just answered the wrong question.
+
+## What the first benchmark tested
+
+It had 300 products, and they were not photos. A script generated them. Each query was a damaged copy of one catalogue image: cut a little, rotated, blurred and compressed again.
+
+So the test asked: can you find this exact picture after someone damaged it? Padding is good at that, because nothing gets cut off.
+
+But shoppers don't send damaged copies of my catalogue. They take a photo of a similar thing, in their own room, with their own background.
+
+## A test closer to a real shopper
+
+For 0.2 I collected 28 real photos, all CC0: teapots, backpacks, boots, mugs, watches, chairs. None of the products in them are in the example catalogue, which has 37 products. Each photo is labelled with the kinds of product that count as a correct answer. A photo of a teapot should bring back teapots.
+
+The benchmark runs through the same sync and search code as the API.
+
+\`\`\`
+framing  title  first  top 4
+pad      off    68%    75%
+crop     off    82%    100%
+crop     on     89%    100%
+\`\`\`
+
+"First" means the right kind of product was the top result: 19, 23 and 25 of the 28 photos. "Top 4" means it was somewhere in the first four. "Title" is the title bonus, explained below.
+
+Same model, same photos. With only the framing changed, the crop won.
+
+## Why the crop wins here
+
+I think it's because the crop keeps the product large and drops some of the background. Padding keeps everything, and in a real photo a lot of that is table, wall and floor. I haven't tested that explanation separately, so take it as a guess.
+
+## The title bonus
+
+The last row is a second change. CLIP can compare a photo with text, so during sync each product title is also embedded, as "a photo of" plus the title. The search first finds products that look like the photo. Then a good match with the title moves a product up that list.
+
+It can only reorder products the photo already resembles. A product with a good name that looks nothing like the photo can't jump in.
+
+## What 28 photos can't tell you
+
+- It's a small set. The gap between padding and crop is four photos.
+- The catalogue is easy: 37 products, with clear titles.
+- It checks for the right kind of product, not the exact one.
+
+I use it to notice when a change makes search worse. It doesn't predict how well search will work on your catalogue.
+
+Padding is still there as \`IMAGE_FRAMING=pad\`. If your shoppers mostly photograph your own catalogue pictures, or your products are tall and thin, test it on your own photos.
+
+## What I took away
+
+- Check that the benchmark asks the question your users ask. Mine gave clear numbers and still pointed me the wrong way.
+- Test data made by a script is fine for checking that code works. It's a weak reason to choose a default.
+- Write down why you chose a default. The old reason and the old numbers were both on record, so I could see exactly what the new test was disagreeing with.
+
+You can run the comparison yourself from a clone of the repo, after the development setup in the README:
+
+\`\`\`bash
+# the old defaults
+IMAGE_FRAMING=pad TEXT_MATCH_WEIGHT=0 python benchmarks/product_relevance.py
+
+# the new defaults
+python benchmarks/product_relevance.py
+\`\`\`
+
+The full table is in the [decision record](https://github.com/hoysengleang/open-vision-search/blob/main/docs/adr/0010-crop-framing-and-title-bonus.md), the code is at [hoysengleang/open-vision-search](https://github.com/hoysengleang/open-vision-search), and the project page is [here](/experience/openvisionsearch).`,
+    publishedAt: new Date("2026-12-26"),
+    author: "Houy Sengleang",
+    tags: ["Python", "Vector Search", "OpenCLIP", "Benchmarking"],
+    featured: true,
+  },
+  {
     id: "15",
     title: "wslog 0.2: Breaking Connections on Purpose",
     slug: "wslog-0-2-chaos-mode",
@@ -370,6 +449,8 @@ The code is on GitHub at [hoysengleang/wslog](https://github.com/hoysengleang/ws
       "Stock CLIP preprocessing centre-crops every image. On portrait product photos that throws away about 40% of the frame. How I measured it in OpenVisionSearch, and what changed when I stopped cropping.",
     content: `# The Crop That Was Costing Me 15 Points of Recall
 
+> **Update, December 2026:** I no longer recommend this as a default. The 300 products here were generated by a script, not photographed. On real photos the centre-crop did better, and OpenVisionSearch 0.2 uses it again. The follow-up is [I Was Wrong About the Crop](/blog/visual-search-crop-was-right).
+
 OpenVisionSearch is a self-hosted API for finding products by photo. You index product images, a shopper uploads a picture, and the closest matches come back. Under the hood it is simple: OpenCLIP turns each image into a vector, Qdrant finds the nearest neighbours.
 
 The interesting part turned out to be one line of preprocessing.
@@ -427,8 +508,9 @@ One thing to know: text-to-image scores sit much lower than image-to-image score
 - Build the benchmark before the fix. Without that table this would have been an argument, not a decision.
 - Store the settings that shaped your vectors right next to the vectors.
 
-The code, the benchmark and the API docs are on GitHub: [hoysengleang/images-analystic-search](https://github.com/hoysengleang/images-analystic-search). There's a longer write-up of the project on [its case study page](/experience/openvisionsearch).`,
+The code, the benchmark and the API docs are on GitHub: [hoysengleang/open-vision-search](https://github.com/hoysengleang/open-vision-search). There's a longer write-up of the project on [its case study page](/experience/openvisionsearch).`,
     publishedAt: new Date("2026-10-04"),
+    updatedAt: new Date("2026-12-26"),
     author: "Houy Sengleang",
     tags: ["Python", "Vector Search", "OpenCLIP", "Qdrant"],
     featured: true,

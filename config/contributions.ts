@@ -16,11 +16,11 @@ export const contributionsUnsorted: contributionsInterface[] = [
     language: "TypeScript",
   },
   {
-    repo: "images-analystic-search",
+    repo: "open-vision-search",
     contibutionDescription:
-      "OpenVisionSearch: self-hosted visual product search with OpenCLIP and Qdrant. Search by image, by text, or both.",
+      "OpenVisionSearch: self-hosted product search by photo, built on OpenCLIP. Runs without any other service.",
     repoOwner: "hoysengleang",
-    link: "https://github.com/hoysengleang/images-analystic-search",
+    link: "https://github.com/hoysengleang/open-vision-search",
     language: "Python",
   },
   {
