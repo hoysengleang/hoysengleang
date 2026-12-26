@@ -6,6 +6,15 @@ import { siteConfig } from "@/config/site";
 
 const resumeProjects = [
   {
+    name: "agentreins",
+    summary: "Live view and limits for AI coding agents",
+    stack: "TypeScript · Node.js · SQLite · Server-Sent Events",
+    points: [
+      "Shows what each Claude Code and Codex sub-agent is doing, and stops only the one that is stuck or over its limit.",
+      "Found in tests that agents ignored the user's answers (0 of 3), then fixed it (10 of 10). On npm as agentreins-office.",
+    ],
+  },
+  {
     name: "wslog",
     summary: "WebSocket debugging proxy",
     stack: "TypeScript · Node.js · React · SQLite · Docker",
@@ -96,8 +105,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-6 print:mt-3">
-      <h2 className="mb-3 border-b border-border pb-1 text-[13px] font-semibold print:mb-1.5">
+    <section className="mt-6 print:mt-2">
+      <h2 className="mb-3 border-b border-border pb-1 text-[13px] font-semibold print:mb-1">
         {title}
       </h2>
       {children}
@@ -165,7 +174,7 @@ export default function ResumePage() {
         </button>
       </div>
 
-      <div className="resume-sheet paper max-w-[760px] rounded-md border border-border bg-card p-6 text-[13px] leading-relaxed text-foreground/90 shadow-sm sm:p-10 print:!max-w-none print:!rounded-none print:!border-0 print:!px-[1.3cm] print:!py-[0.7cm] print:!text-[12px] print:!leading-[1.35] print:!shadow-none">
+      <div className="resume-sheet paper max-w-[760px] rounded-md border border-border bg-card p-6 text-[13px] leading-relaxed text-foreground/90 shadow-sm sm:p-10 print:!max-w-none print:!rounded-none print:!border-0 print:!px-[1.3cm] print:!py-[0.6cm] print:!text-[12px] print:!leading-[1.3] print:!shadow-none">
         {/* Header */}
         <header>
           <h1 className="text-xl font-semibold tracking-tight text-foreground">
@@ -186,7 +195,7 @@ export default function ResumePage() {
         </Section>
 
         <Section title="Experience">
-          <div className="space-y-4 print:space-y-2.5">
+          <div className="space-y-4 print:space-y-2">
             {careerExperiences.map((exp) => (
               <div key={exp.id} className="break-inside-avoid">
                 <Row
@@ -201,7 +210,7 @@ export default function ResumePage() {
         </Section>
 
         <Section title="Selected projects">
-          <div className="space-y-3 print:space-y-2">
+          <div className="space-y-3 print:space-y-1.5">
             {resumeProjects.map((project) => (
               <div key={project.name} className="break-inside-avoid">
                 <Row title={project.name} subtitle={project.summary} />
@@ -236,7 +245,7 @@ export default function ResumePage() {
         </Section>
 
         <Section title="Skills">
-          <dl className="space-y-1">
+          <dl className="space-y-1 print:space-y-0.5">
             {skills.map((skill) => (
               <div key={skill.label} className="flex gap-4">
                 <dt className="w-20 shrink-0 font-medium text-foreground">
