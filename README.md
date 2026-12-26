@@ -8,6 +8,7 @@ I'm also doing research on AI. My goal is to help make it safer and better.
 
 On the side I write open-source tools, mostly in TypeScript and Python. I've also had two bug fixes merged into [Supabase Storage](https://github.com/supabase/storage/pulls?q=is%3Apr+author%3Ahoysengleang+is%3Amerged). A few of my tools:
 
+- [agentreins](https://github.com/hoysengleang/agentreins), shows what your Claude Code and Codex agents are doing, so you can stop one that gets stuck
 - [wslog](https://github.com/hoysengleang/wslog), a WebSocket proxy that shows every message in your browser
 - [OpenVisionSearch](https://github.com/hoysengleang/open-vision-search), self-hosted image search
 - [apicheck](https://github.com/hoysengleang/api-check), checks your own APIs for security holes
