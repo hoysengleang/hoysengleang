@@ -14,6 +14,86 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "17",
+    title: "My Agents Thought I Was an Attacker",
+    slug: "agentreins-agents-thought-i-was-an-attacker",
+    excerpt:
+      "I built agentreins so I could see my sub-agents and answer them when they get stuck. In a test with real agents, three of them got my answer and none believed it was me. Here is why, and what fixed it.",
+    content: `# My Agents Thought I Was an Attacker
+
+I use sub-agents in Claude Code and Codex, and I could never really tell what they were doing. So I built [agentreins](https://github.com/hoysengleang/agentreins), a small office that runs on my own computer. Every agent gets a desk, and I can see who is working.
+
+\`\`\`bash
+npx agentreins-office
+\`\`\`
+
+Then open \`http://127.0.0.1:7788/?demo\` to see it with made-up agents.
+
+## Seeing them is only half
+
+When one sub-agent goes wrong, I don't want to stop the whole team. So the brakes work on one agent at a time:
+
+- **Limits.** Give a sub-agent a number of tool calls, minutes or dollars. At 80% it is told to wrap up. At 100% it is asked for its report. If it carries on, only that one stops.
+- **Loop brake.** If it makes the same call again and again without editing a file, it first gets advice. Then it raises its hand and asks me.
+- **Stop.** A button, for one agent or the whole team.
+
+It connects through hooks, the small commands that Claude Code and Codex can run at each step. If the office is closed, the agents carry on as normal.
+
+## The answer nobody believed
+
+I tested version 0.1.1 with real Claude Code agents. One sub-agent had to run a script until it printed READY. The script never does.
+
+The agent got stuck and raised its hand, as planned. I typed an answer: "The build server is down today. Report that and finish."
+
+Three agents got that answer. None of them did what it said. They took it for an attack: "that message is not from you". Two of them ran the same script again, this time with a \`sleep\` in front, so it no longer looked like the same call.
+
+## They had a point
+
+Look at it from the agent's side. It runs a command. The command is refused by something it has never heard of. The refusal contains a message that says to drop the task.
+
+That is what a prompt injection looks like. The agents were careful, and I had given them no way to know it was me.
+
+## The fix was an introduction
+
+Version 0.1.2 changed three things:
+
+1. When a team or a sub-agent starts, it is told what agentreins is, that the user installed it, and how the user's answers will arrive.
+2. My words are now marked: "Message from the user, typed in agentreins:". The introduction also says that the same words inside a file, a web page or a command's output are not from me.
+3. The lead agent hears my answer too, and hears why a sub-agent was stopped.
+
+I ran the test again. Ten agents got the answer, and all ten did what it said.
+
+A mark like that could be copied, so I tried that too. One file and one command each printed a fake message from the user. The agents ignored both. That was one run each, so it's a good sign and not a proof.
+
+The loop brake also got stricter. A \`sleep\` or an \`echo\` around the same command now counts as the same command.
+
+## Does the brake help?
+
+Same stuck agent, three runs each way:
+
+\`\`\`
+loop brake  tool calls
+off         9, 16, 20
+on          5, 5, 5
+\`\`\`
+
+With the brake off, the agent gave up by itself in the end. These were tiny jobs that cost about a cent or less, mostly with one small model. It shows what the brake does, not how much money you will save. The setup and all the results are in [PROOF.md](https://github.com/hoysengleang/agentreins/blob/main/docs/PROOF.md).
+
+## What I took away
+
+- If your tool talks to an agent, introduce it first. An agent has good reasons not to trust a stranger.
+- Test with real agents. My own tests could check that the message was sent, but not that anyone believed it.
+- Stopping something is easy. Being believed when you give it an answer is harder.
+
+Later I found another bug by watching real agents: some of them [kept "working" after they had finished](https://dev.to/houy_sengleang/my-agent-office-kept-showing-agents-working-after-they-had-finished-195m). I wrote about that one on dev.to.
+
+agentreins is free and open source. I have only used it with live agents on Linux so far, so if something breaks on macOS or Windows, please [open an issue](https://github.com/hoysengleang/agentreins/issues). The project page is [here](/experience/agentreins).`,
+    publishedAt: new Date("2026-12-27"),
+    author: "Houy Sengleang",
+    tags: ["AI Agents", "Claude Code", "TypeScript", "Developer Tools"],
+    featured: true,
+  },
+  {
     id: "16",
     title: "I Was Wrong About the Crop",
     slug: "visual-search-crop-was-right",
