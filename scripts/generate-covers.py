@@ -68,10 +68,10 @@ def cover(slug, fig, kind, title, subtitle, nodes, stack, metric, loop=None):
     with open(os.path.join(OUT, f"{slug}.svg"), "w") as f:
         f.write("\n".join(out) + "\n")
 
-cover("openvisionsearch", 1, "visual search · open source", "OpenVisionSearch", "Find products by photo, by words, or both.",
-      [("image / text", "url · upload · s3"), ("OpenCLIP", "padded framing", "accent"), ("vector", "one shared space"),
-       ("Qdrant", "nearest neighbours"), ("matches", "ranked by score")],
-      "python · fastapi · open_clip · qdrant · docker", "recall@1  75% → 90%")
+cover("openvisionsearch", 1, "visual search · open source", "OpenVisionSearch", "Search your own catalogue with a photo.",
+      [("catalogue", "json lines + images"), ("OpenCLIP", "image vectors", "accent"), ("SQLite + NumPy", "exact search"),
+       ("title bonus", "photo vs title"), ("products", "best photo each")],
+      "python · fastapi · open_clip · sqlite · docker", "right type first  68% → 89%")
 
 cover("knowledge-assistant", 2, "document q&a · open source", "Knowledge Assistant", "Answers from your own files, with the source attached.",
       [("files / SQL", "pdf · docx · xlsx · db"), ("parse + OCR", "khmer + english"), ("chunk + embed", "bge-m3 · local"),
